@@ -38,12 +38,6 @@ enable_language(ASM)
 IF("${ANDROID_ABI}" STREQUAL "arm64-v8a")
     SET(ASM_OPTIONS "-x assembler-with-cpp")
     SET(CMAKE_ASM_FLAGS "${CFLAGS} ${ASM_OPTIONS} -march=armv8+crypto -D__ANDROID__")
-ELSEIF("${ANDROID_ABI}" STREQUAL "armeabi-v7a")
-    SET(ASM_OPTIONS "-x assembler-with-cpp")
-    SET(CMAKE_ASM_FLAGS "${CFLAGS} ${ASM_OPTIONS} -march=armv7a -D__ANDROID__")
-ELSEIF("${ANDROID_ABI}" STREQUAL "armeabi")
-    SET(ASM_OPTIONS "-x assembler-with-cpp")
-    SET(CMAKE_ASM_FLAGS "${CFLAGS} ${ASM_OPTIONS} -march=armv5 -D__ANDROID__")
 ENDIF()
 
 #include(CMakePrintHelpers)
@@ -199,6 +193,7 @@ copy_files(
         MMKVPredef.h
         MMBuffer.h
         MiniPBCoder.h
+        MMKVHandler.h
         ${CMAKE_CURRENT_SOURCE_DIR}/include/MMKV)
 
 #message(STATUS "copying headers to ${CMAKE_CURRENT_SOURCE_DIR}/include/MMKV")

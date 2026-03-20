@@ -34,7 +34,7 @@
 #include <vector>
 #include <unordered_map>
 
-constexpr auto MMKV_VERSION = "v2.3.0";
+constexpr auto MMKV_VERSION = "v2.4.0";
 
 #ifdef DEBUG
 #    define MMKV_DEBUG
@@ -95,7 +95,6 @@ constexpr auto MMKV_VERSION = "v2.3.0";
 #    include <windows.h>
 
 constexpr auto MMKV_PATH_SLASH = L"\\";
-#    define MMKV_PATH_FORMAT "%ls"
 using MMKVFileHandle_t = HANDLE;
 #define MMKVFileHandleInvalidValue INVALID_HANDLE_VALUE
 using MMKVPath_t = std::wstring;
@@ -109,7 +108,6 @@ extern std::string MMKVPath_t2String(const MMKVPath_t &str);
 #else // MMKV_WIN32
 
 constexpr auto MMKV_PATH_SLASH = "/";
-#    define MMKV_PATH_FORMAT "%s"
 using MMKVFileHandle_t = int;
 constexpr MMKVFileHandle_t MMKVFileHandleInvalidValue = -1;
 using MMKVPath_t = std::string;
@@ -170,17 +168,6 @@ enum SyncFlag : bool { MMKV_SYNC = true, MMKV_ASYNC = false };
 MMKV_NAMESPACE_END
 
 namespace mmkv {
-
-typedef void (*LogHandler)(MMKVLogLevel level, const char *file, int line, const char *function, MMKVLog_t message);
-
-// by default MMKV will discard all datas on failure
-// return `OnErrorRecover` to recover any data from file
-typedef MMKVRecoverStrategic (*ErrorHandler)(const std::string &mmapID, MMKVErrorType errorType);
-
-// called when content is changed by other process
-// doesn't guarantee real-time notification
-typedef void (*ContentChangeHandler)(const std::string &mmapID);
-
 
 extern MMKV_EXPORT size_t DEFAULT_MMAP_SIZE;
 #define DEFAULT_MMAP_ID "mmkv.default"
@@ -298,36 +285,13 @@ constexpr size_t AES256_KEY_BITSET_LEN = 256;
 #    endif
 #endif
 
-#if defined(__arm__)
-  #if defined(__ARM_ARCH_7A__)
-    #if defined(__ARM_NEON__)
-      #if defined(__ARM_PCS_VFP)
-        #define MMKV_ABI "armeabi-v7a/NEON (hard-float)"
-      #else
-        #define MMKV_ABI "armeabi-v7a/NEON"
-      #endif
-    #else
-      #if defined(__ARM_PCS_VFP)
-        #define MMKV_ABI "armeabi-v7a (hard-float)"
-      #else
-        #define MMKV_ABI "armeabi-v7a"
-      #endif
-    #endif
-  #else
-   #define MMKV_ABI "armeabi"
-  #endif
-#elif defined(__i386__) || defined(_M_IX86)
-  #define MMKV_ABI "x86"
-#elif defined(__x86_64__) || defined(_M_X64)
+#if defined(__x86_64__) || defined(_M_X64)
   #define MMKV_ABI "x86_64"
-#elif defined(__mips64)
-  #define MMKV_ABI "mips64"
-#elif defined(__mips__)
-  #define MMKV_ABI "mips"
 #elif defined(__aarch64__) || defined(_M_ARM64)
   #define MMKV_ABI "arm64-v8a"
 #else
-  #define MMKV_ABI "unknown"
+  #define MMKV_ABI "unknow"
+//  #error "Unsupported arch."
 #endif
 
 #endif //MMKV_SRC_MMKVPREDEF_H

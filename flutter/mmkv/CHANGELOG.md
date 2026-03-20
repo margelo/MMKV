@@ -1,4 +1,12 @@
 # MMKV for Flutter Change Log
+## v2.4.0 / 2026-03-18
+* **Feature:** Refactored the callback system into a unified `MMKVHandler` interface. Added `onMMKVContentLoadSuccessfully` callback.
+* **Feature:** Added `MMKVConfig` for all-in-one instance configuration.
+* **Feature:** Added `defaultMMKV(config)` for creating the default instance with full configuration.
+* **Fix:** Robust check on encryption mode.
+* Android: Fix `fcntl()` OFD lock failure on ashmem.
+* iOS: Fixed a memory leak on getting `NameSpace` instance.
+
 ## v2.3.0 / 2025-12-03
 This release is a **breaking change** and introduces **AES-256 encryption** for enhanced security.
 * **Feature:** Added **AES-256 encryption** functionality. To upgrade an existing encrypted MMKV instance to AES-256, first load it using the old key. Then, call the `reKey()` method with the new key and set the `aes256` parameter to `true`, e.g., `reKey(newKey, aes256: true)`. After this, you should use the new key for all future loads of this instance.
@@ -6,12 +14,6 @@ This release is a **breaking change** and introduces **AES-256 encryption** for 
 * **Fix:** Added protection against the `weakly_canonical()` exception caused by an invalid file path.
 * **Fix:** Fixed an issue where the file size could change during multi-process loading.
 * **Fix:** Corrected a bug where a single key could be overridden incorrectly when upgrading from a v1.1.x version.
-
-## v2.2.4 / 2025-09-25
-This is a hotfix release mainly for iOS/macOS CocoaPods users.
-
-* Improve the performance of MMBuffer a little bit in some cases.
-* iOS/macOS: Make MMKV and MMKVCore podspec define modules.
 
 ## v2.2.4 / 2025-09-25
 This is a hotfix release mainly for iOS/macOS CocoaPods users.
