@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace "com.tencent.mmkv"
+    namespace "com.zhongwuzw.mmkv"
     defaultConfig {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         externalNativeBuild {

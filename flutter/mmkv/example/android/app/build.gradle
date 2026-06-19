@@ -23,7 +23,7 @@ if (flutterVersionName == null) {
 }
 
 android {
-    namespace "com.tencent.mmkv_example"
+    namespace "com.zhongwuzw.mmkv_example"
     compileSdkVersion 35
 
     lintOptions {

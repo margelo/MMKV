@@ -23,7 +23,7 @@ rootProject.allprojects {
 apply plugin: 'com.android.library'
 
 android {
-    namespace "com.tencent.mmkvflutter"
+    namespace "com.zhongwuzw.mmkv.mmkvflutter"
     compileSdkVersion 35
 
     defaultConfig {
