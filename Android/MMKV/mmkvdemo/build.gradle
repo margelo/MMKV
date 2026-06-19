@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace "com.tencent.mmkvdemo"
+    namespace "com.zhongwuzw.mmkvdemo"
 
     signingConfigs {
         config {
@@ -16,7 +16,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.tencent.mmkvdemo"
+        applicationId "com.zhongwuzw.mmkvdemo"
         targetSdk = compileSdk
         versionCode 1
         versionName "1.0"
