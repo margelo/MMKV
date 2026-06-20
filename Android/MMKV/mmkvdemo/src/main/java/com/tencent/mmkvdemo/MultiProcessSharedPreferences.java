@@ -1,5 +1,7 @@
 package com.tencent.mmkvdemo;
 
+import com.zhongwuzw.mmkvdemo.BuildConfig;
+
 import android.content.BroadcastReceiver;
 import android.content.ContentProvider;
 import android.content.ContentResolver;

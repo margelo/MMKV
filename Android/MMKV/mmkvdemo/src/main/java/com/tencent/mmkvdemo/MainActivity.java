@@ -36,6 +36,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.zhongwuzw.mmkvdemo.R;
+
 import com.tencent.mmkv.MMKV;
 import com.tencent.mmkv.MMKVConfig;
 import com.tencent.mmkv.MMKVRecoverStrategic;
