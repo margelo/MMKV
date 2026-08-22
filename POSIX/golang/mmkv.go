@@ -87,11 +87,6 @@ const (
 	MMKV_ON_ERROR_RECOVER
 )
 
-const (
-	MMKV_ON_ERROR_DISCARD = iota
-	MMKV_ON_ERROR_RECOVER
-)
-
 // MMBuffer a wrapper of native C memory, efficient for simple usage
 // must call MMBuffer.Destroy() after no longer usage
 type MMBuffer struct {
